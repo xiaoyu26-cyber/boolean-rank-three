@@ -1,0 +1,13 @@
+{
+  "resource_type": "Publication",
+  "publication_type": "Preprint",
+  "title": "Incompatible rank-three Boolean factorizations of tensor unfoldings",
+  "creators": [{"given_name": "Hualei", "family_name": "Li"}],
+  "description": "We consider finite three-way Boolean tensors whose two outer unfoldings have Boolean rank three and whose minimum factorizations are unique up to permutation. We characterize when no Boolean Tucker representation attains both outer ranks, even with unrestricted middle width. After deleting unused symbols and identifying equal outer slices, incompatibility is equivalent to a single local obstruction. A layer with nine ones and its two endpoint families must occur in a prescribed configuration on four symbols per side. Every incompatible tensor in this class has at least thirteen ones before any reduction. Equality determines a single 4 × 2 × 4 tensor up to independent relabelings within modes and insertion of unused symbols. Its only minimal feasible width triples are (3,2,4) and (4,2,3). We give a combinatorial proof and a separate computational check of the finite classification.",
+  "publication_date": null,
+  "version": "1.0.0",
+  "keywords": ["Boolean rank", "rectangle covers", "tensor unfoldings", "Tucker decomposition", "trellis complexity"],
+  "language": "English",
+  "license": null,
+  "doi": null
+}
