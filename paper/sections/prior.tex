@@ -1,0 +1,35 @@
+\section{Relation to earlier work}\label{sec:prior}
+\heading{Trellis width}
+Reuven and Be'ery \cite[p.~581, item~3]{RB98} attribute to
+Kschischang and Sorokine \cite{KS95} the observation that minimizing the
+number of vertices at one time in a trellis can conflict with minimizing
+it at another. For a fixed order and unrestricted paths, a trellis gives
+\eqref{eq:joint} with a free middle mode. Take $U_{xi}$ to record a path
+reading $x$ to the first cut state $i$, $H_y(i,j)$ a path reading $y$
+between the cut states, and $V_{zj}$ a path reading $z$ from $j$ to the sink.
+Conversely, expand each block transition into a path with its own internal
+vertices. This preserves the two width bounds when other widths are free.
+Thus the general failure of simultaneous minimization has a direct precedent.
+
+Theorems~4 and~7 of \cite{RB98} give an entropy lower bound and an upper
+bound from a maximum matching for an individual cut. The construction may
+depend on the cut. Their Theorem~6 also bounds complexity across several
+levels. These bounds do not supply the endpoint classification used here. In our example each unique minimum
+cover has an overlap, so requiring one path per word would change the problem.
+
+\heading{Boolean decompositions}
+The association formula for type B Tucker2-HICLAS in
+\cite[Eq.~(5) and Sec.~3.2]{CV05} leaves the middle mode free.
+Equation~\eqref{eq:joint} uses exact Boolean Tucker factorization
+\cite[Definition~6]{Mie11}. Sufficient conditions for uniqueness of an
+existing Tucker3-HICLAS decomposition appear in \cite[Theorem~3]{CV03}.
+The distinction between uniqueness of a generating matrix and uniqueness of
+coefficients given that matrix is treated in \cite[Sec.~4]{DS22}.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\heading{Scope of the claim}
+The results proved here are the classification under complete uniqueness
+at both rank-three cuts and its sharp support bound with equality case.
+We make no priority claim for these results or for the displayed tensor.
+We have not verified the example pages of \cite{KS95}. An earlier occurrence
+of the tensor alone would settle neither the classification nor the lower bound.
+\end{minipage}\par

@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\newcommand{\Title}{Incompatible rank-three Boolean factorizations of tensor unfoldings}
+\input{style}
+\title{Incompatible rank-three Boolean factorizations\\of tensor unfoldings}
+\author{\AuthorName}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider finite three-way Boolean tensors whose two outer unfoldings
+have Boolean rank three and whose minimum factorizations are unique up
+to permutation. We characterize when no Boolean Tucker representation
+attains both outer ranks, even with unrestricted middle width. After deleting
+unused symbols and identifying equal outer slices, incompatibility is
+equivalent to a single local obstruction. A layer with nine ones and its
+two endpoint families must occur in a prescribed configuration on four
+symbols per side. Every incompatible tensor in this class has at least
+thirteen ones before any reduction. Equality determines a single
+$4\times2\times4$ tensor up to independent relabelings within modes and
+insertion of unused symbols. Its only minimal feasible width triples are
+$(3,2,4)$ and $(4,2,3)$. We give a combinatorial proof and a separate
+computational check of the finite classification.
+\end{abstract}
+
+\noindent{\small\textbf{Keywords.} Boolean rank, rectangle covers, tensor unfoldings,
+Tucker decomposition, trellis complexity.}
+
+\section{Introduction}
+Cut a word into three blocks $x,y,z$. At the first cut, a state can group a set
+of prefixes $x$ with a set of suffixes $yz$ whenever every such concatenation
+is allowed. The second cut groups $xy$ with $z$. If each cut has exactly one
+smallest rectangle cover, can the two covers always be joined by transitions
+labeled by $y$?
+
+The conflict between minima at different cuts is classical in trellis theory
+\cite{KS95,RB98}. Our question imposes two additional restrictions. The two
+widths are both three, and at either cut the \emph{entire} optimal cover is
+forced. Even then the answer is negative. The missing transition can be
+detected in one layer. In suitable coordinates, eight of its nine ones lie in
+two legal rectangles. Every available rectangle through the ninth one also
+hits a zero. A further layer is needed to force the two optimal covers.
+
+The proof separates local representability from joint realization. Each
+column forces a particular subset of the three left generators. Collecting
+these choices across a layer produces three sets of right symbols. After
+equal outer slices are identified, an obstruction among the six candidate
+families occurs exactly when one of these sets is a singleton. No right
+generator fits inside it.
+
+We formulate the classification in
+Theorem~\ref{thm:main}. Section~\ref{sec:witness} verifies the extremizer directly.
+Sections~\ref{sec:reduction}--\ref{sec:sharp} prove the classification and the
+sharp bound. Section~\ref{sec:count} counts all locally admissible layers by hand.
+Section~\ref{sec:prior} specifies the relation to earlier results.
+The proof derives the six families from containment and private points.
+Appendix~\ref{sec:cert} tests alternative generating triples by exhaustive
+search. No output of that search is a premise of Theorem~\ref{thm:main}.
+
+The distinction between a least feasible triple and a minimal one matters
+here. In the extremal example, each of the two minimal triples attains
+one outer rank and the middle rank. Any least triple would have to attain
+all three ranks simultaneously.
+
+\input{sections/model}
+
+\input{sections/witness}
+
+\input{sections/reduction}
+
+\input{sections/types}
+
+\input{sections/layers}
+
+\input{sections/sharp}
+
+\input{sections/count}
+
+\input{sections/prior}
+
+
+\section{Conclusion}
+Under complete uniqueness at both rank-three cuts, compatibility can be
+tested one layer at a time. The obstruction accounts for nine ones. A
+second layer must supply at least four more, and equality forces its two
+sides to be the missing generator at each cut. The argument uses the
+freedom to choose the middle width. It gives no criterion for a prescribed
+smaller middle width or for nonunique outer factorizations.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/certificate}
+\end{document}

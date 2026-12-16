@@ -1,0 +1,63 @@
+\section{Counting the admissible layers}\label{sec:count}
+The preceding proof does not require the total number of admissible layers.
+We derive it here to provide an independent check on the finite calculation.
+For each unordered pair of endpoint types, fix one order and one representative
+per type. We count labeled matrices, including a zero matrix for each pair.
+We do not quotient by symmetries of the representatives.
+
+\begin{proposition}\label{prop:count}
+Across the $21$ pairs there are $841$ admissible layers. Exactly $837$ have
+a cover, and each of these has a unique effective core for fixed ordered
+endpoints.
+\end{proposition}
+\begin{proof}
+For a $3\times3$ core $H$ put $N_i=\{j:H(i,j)=1\}$. Its image is admissible
+precisely when, at every left point of type $t$, the selection
+$\bigcup_{i\in t}N_i$ is allowed on the right, and likewise with sides
+reversed. Every $i$ occurs at some point. Downward closure therefore makes
+$N_i$ itself allowed. By Lemma~\ref{lem:D}, $f_{\gt}(N_i)=D_i$ is fixed
+by the layer, so $N_i$ is fixed too. This proves injectivity on cores
+with admissible images.
+
+Let $S,J$ be the nonzero row and column index sets of $H$. If both are
+allowed selections on their respective sides, every induced selection is
+allowed. With $k_L,k_R$ denoting the numbers of allowed pairs, the count is
+\[
+                 1+9+3(k_L+k_R)+7k_Lk_R .
+\]
+The terms count the empty core, one entry, a $1\times2$ or $2\times1$
+active submatrix, and a $2\times2$ active submatrix. There are seven binary
+$2\times2$ matrices with no zero line, namely two matchings, four matrices
+with three ones and the full matrix. Since $k$ is two in class I and one
+in class II, the counts are $50,33,23$ for I--I, I--II and II--II.
+
+Otherwise, by transposition assume $S$ contains a forbidden pair $i,h$.
+For $j\in N_i$ and $k\in N_h$ we must have $G_j\cap G_k=\varnothing$,
+since any intersection point would select both $i,h$ on the left.
+Thus the right family is $P_1$, and the two neighborhoods are the opposite
+singletons $\{B'\},\{C'\}$. These indices themselves form a forbidden pair
+in $J$. Reversing sides forces $P_1$ on the left as well, with both
+corresponding columns singleton. The core consists of a matching between
+$B,C$ and $B',C'$ and optionally the entry $(A,A')$. All four choices
+work, since no point on either side belongs to both disjoint generators.
+
+There are four class I and two class II families. Thus $10\cdot50+
+8\cdot33+3\cdot23+4=837$ layers have covers. The four additional layers
+in Proposition~\ref{prop:obstruction} give $841$.
+\end{proof}
+
+\heading{Local versus global}
+An admissible layer by itself need not force either endpoint. However,
+every layer counted here occurs in some tensor with both outer decompositions
+unique of rank three. Append the three layers $F_i\times G_i$ for $i=1,2,3$.
+All three generators now appear as actual profiles on each side, so
+Lemma~\ref{lem:force} applies. Every selection remains unique.
+
+\subsection{Computational verification}
+The prefix search in Appendix~\ref{sec:cert} reconstructs the admissible
+matrices. A second procedure forms products of allowed rows and checks
+columns. For each pair, comparison uses the matrices themselves, since
+equal totals alone would not detect a missing matrix replaced by another.
+The core search checks multiplicities, while the union of legal rectangles
+detects the uncovered entries independently. For the equality case, two
+rectangle searches count minimum covers with the external labels fixed.

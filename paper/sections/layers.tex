@@ -1,0 +1,59 @@
+\section{Classification of the obstructing layers}\label{sec:layers}
+Use primes for right generators. Every nonempty allowed profile has at
+least two points. The table in Section~\ref{sec:types} has a further consequence.
+Two nonempty allowed profiles at one endpoint can be disjoint only for
+$P_1$, and then they must be $B,C$ in some order. Indeed, in the other five
+families every pair of generators meets. In $P_1$ the only disjoint generators
+are $B,C$, and adding $A$ to either meets the other.
+
+\begin{lemma}\label{lem:D}
+For an admissible layer $M$, let $I_z$ be its unique left selection at
+column $z$, and put $D_i=\{z:i\in I_z\}$. The row of type $t$ has support
+$R_t=\bigcup_{i\in t}D_i$. The layer is coverable if and only if every
+$D_i$ is a union of right generators.
+\end{lemma}
+\begin{proof}
+The row formula follows entry by entry. In a cover with core $H$, the indices
+$i$ for which $z\in\bigcup_{j:H(i,j)=1}G_j$ must form $I_z$ by uniqueness.
+Thus this right union equals $D_i$. Conversely, any representations of
+the $D_i$ as right unions give the rows of a suitable $H$.
+\end{proof}
+
+\begin{proposition}\label{prop:obstruction}
+An admissible obstruction among the six families requires $P_1$ at both
+ends. For fixed representatives there are four obstructions. They form
+one orbit under independent permutations preserving the endpoint families
+as unordered families.
+\end{proposition}
+\begin{proof}
+Suppose first that the right endpoint differs from $P_1$.
+For a class II left endpoint, the rows $R_A=D_A$ and $R_{BC}=D_B\cup D_C$
+are disjoint because $AB,AC$ are forbidden selections. At least one row
+is empty. If $D_A=\varnothing$, then $D_B=R_{AB}$ and $D_C=R_{AC}$.
+Otherwise $D_B=D_C=\varnothing$. In either case Lemma~\ref{lem:D} gives a cover.
+
+For a class I left endpoint, $R_B=D_B$ and $R_C=D_C$ are disjoint because
+$BC$ is forbidden. One must be empty, so $D_A$ is one of the rows
+$R_{AB},R_{AC}$. This also gives a cover. Transposing the argument shows that
+an obstruction requires $P_1$ on both sides.
+
+Now suppose both endpoints are $P_1$. The class I argument shows that both
+$D_B,D_C$ must be nonempty for an obstruction. Up to interchanging $B',C'$
+we have $D_B=B'$ and $D_C=C'$. Disjointness gives
+\[
+ D_A=R_{AB}\cap R_{AC},\qquad
+ R_{AB}\in\{B',A'\cup B'\},\qquad R_{AC}\in\{C',A'\cup C'\}.
+\]
+The options follow by listing allowed profiles containing $B'$ or $C'$.
+Extending neither row gives $D_A=\varnothing$. Extending both gives $D_A=A'$.
+Extending just one gives a singleton $A'\cap B'$ or $A'\cap C'$, which cannot
+be a right union. Both mixed choices are admissible. Each column selects
+exactly one of $B,C$ and adds $A$ only at this singleton.
+
+There are two orders for $B',C'$ and two rows to extend. The point
+permutation $(12)(34)$ fixes $A$ setwise and exchanges $B,C$. On the left it
+switches the extended row and reverses the matching. On the right it only
+reverses the matching. In the point order $AB,AC,B,C$, take
+$(D_B,D_C)=(C',B')$ and extend only $R_{AC}$. This gives the rows
+$C',A'\cup B',C',B'$ of $L$. Thus all four layers are equivalent to $L$ with their endpoint families aligned.
+\end{proof}

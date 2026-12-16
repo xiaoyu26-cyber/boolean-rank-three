@@ -1,0 +1,56 @@
+\section{Reducing a minimum factorization}\label{sec:reduction}
+Assume the hypotheses of Theorem~\ref{thm:main} throughout the classification.
+We first explain why local information restricts every realization even when
+there are arbitrarily many symbols and layers.
+
+\subsection{Unique choices of generators}
+For an ordered triple $\st=(F_1,F_2,F_3)$ of column supports, put
+\[
+ f_{\st}(I)=\bigcup_{i\in I}F_i,\qquad
+ \Q_{\st}=\{I\subseteq[3]: f_{\st}^{-1}(f_{\st}(I))=\{I\}\}.
+\]
+We call $I$ an allowed selection if $I\in\Q_{\st}$. A profile is allowed if
+it is the union of an allowed selection. In a minimum matrix factorization
+$UD$, each column of $U$ and each row of $D$ is nonzero, and neither list
+has repetitions. An empty rectangle can be dropped, and two rectangles
+sharing a side can be merged.
+
+Complete uniqueness therefore has two requirements. The unordered
+generating family must be unique, and each actual profile must be allowed.
+Indeed, another selection for a single profile changes only the corresponding
+column of $D$. No nonidentity permutation fixes the distinct columns of $U$.
+Conversely, after aligning two identical unordered families, the unique
+selections fix every column of $D$.
+
+The two endpoint families are consequently forced in any joint realization
+of outer widths three. Such a realization exists exactly when every layer
+is coverable for these families. Call a layer \emph{admissible} for
+$(\st,\gt)$ if all its columns are allowed for $\st$ and all its rows are
+allowed for $\gt$. Every actual layer is admissible. An admissible layer
+that is not coverable is an \emph{obstruction}.
+
+\subsection{Outer symbols and incidence types}
+Define $t(x)=\{i:x\in F_i\}$. Points of the same type give identical rows
+in $T_{(X)}$. Conversely, if two rows of that unfolding agree, copying one
+corresponding row of $U$ onto the other still gives a factorization with
+the same $D$. By uniqueness it differs by a permutation fixing $D$. Since
+the rows of $D$ are distinct, the permutation is trivial. Thus equal rows
+give the same type. Type $\varnothing$ corresponds exactly to an unused
+symbol, since all three rows of $D$ are nonzero. The argument at $Z$ is
+identical.
+
+\begin{lemma}\label{lem:compress}
+Passing from $T$ to $T^\circ$ and then to $\bar T$ preserves the two
+outer ranks, complete uniqueness at both ends, and compatibility.
+It cannot increase support size.
+\end{lemma}
+\begin{proof}
+Choose a representative for each repeated slice. Restricting to representatives
+and deleting zero slices deletes rows or columns from each unfolding.
+Conversely any factorization of the smaller matrix lifts by copying the
+corresponding rows or columns of its factors and inserting zero rows or columns.
+This proves rank equality. If two lifted minimum factorizations agree up to
+permutation, restricting again gives the same permutation on the smaller
+ones. For joint realizations one restricts or restores the corresponding rows
+of $U,W,V$ in \eqref{eq:joint}. Only entries are deleted in forming $\bar T$.
+\end{proof}

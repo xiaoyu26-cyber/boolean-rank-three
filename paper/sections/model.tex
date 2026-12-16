@@ -1,0 +1,70 @@
+\section{Preliminaries and main classification theorem}\label{sec:model}
+Let $X,Y,Z$ be finite nonempty sets. Identify $T\subseteq X\times Y\times Z$
+with its indicator over $\BB=(\{0,1\},\vee,\wedge)$.
+All matrix products are Boolean. Cardinalities, including the support
+size $\abs{T}$, are ordinary integers. The $y$-layer is the matrix
+$M_y(x,z)=T(x,y,z)$. The unfolding $T_{(X)}$ has rows $x$ and columns
+$(y,z)$, and likewise for the other modes. Write $\rho_m=\boolrank(T_{(m)})$
+for $m\in\{X,Y,Z\}$.
+
+\begin{definition}[Boolean rank and complete uniqueness]
+The Boolean rank $\boolrank(N)$ is the least integer $k\ge 0$ such that $N=UD$ with
+$k$ columns in $U$ and $k$ rows in $D$. A minimum factorization is
+\emph{completely unique} if every other minimum factorization is
+$(U\Pi,\Pi\tpose D)$ for some permutation matrix $\Pi$. All external labels
+stay fixed. We use uniqueness in this sense throughout.
+\end{definition}
+Equivalently, the support of $N$ has just one unordered
+minimum cover by nonempty all-one rectangles. At width zero each entry is an empty disjunction, equal to zero. Overlaps are permitted, and
+rectangles need not be maximal. This follows by reading the $i$th column
+support of $U$ and the $i$th row support of $D$ as the two sides of a rectangle.
+
+\begin{definition}[Joint realization]
+A width triple $(p,r,q)$ is feasible if there are Boolean matrices $U,W,V$
+with row sets $X,Y,Z$ and respectively $p,r,q$ columns, and a Boolean core
+$K$ of size $p\times r\times q$, for positive integers $p,r,q$, satisfying
+\begin{equation}\label{eq:joint}
+ M_y=UH_yV\tpose,\qquad H_y(i,j)=\bigvee_{\ell=1}^r W_{y\ell}K_{i\ell j}
+ \qquad(y\in Y).
+\end{equation}
+Grouping terms gives $p\ge\rho_X$, $r\ge\rho_Y$, $q\ge\rho_Z$.
+We call the outer minima \emph{incompatible} if no positive integer $r$
+makes $(\rho_X,r,\rho_Z)$ feasible.
+\end{definition}
+With $r$ free, arbitrary $H_y$ are
+allowed by taking $W=I_{\abs{Y}}$. This choice need not minimize $r$.
+
+For given endpoints, with column supports
+$\st=(F_i)$ and $\gt=(G_j)$ of $U$ and $V$, a layer is \emph{coverable} if
+it is a union of rectangles $F_i\times G_j$. A generator rectangle is legal in a layer
+if all its entries are ones. A layer is coverable exactly when the union of
+all its legal rectangles equals its support.
+
+\heading{Two reductions}
+A symbol is active if it occurs in a triple of $T$. Write $T^\circ$
+for the restriction to the active symbols in each mode.
+In $T^\circ$, identify $x,x'$ if $T(x,y,z)=T(x',y,z)$ for all $y,z$,
+and analogously identify equal $Z$-slices. Denote the quotient by $\bar T$.
+Keep every active $Y$-symbol. Write $[k]=\{1,\ldots,k\}$. On $[4]$ fix the family
+$\FF=\{A,B,C\}$ with $A=\{1,2\}$, $B=\{1,3\}$, $C=\{2,4\}$. Define
+\[
+ L=(B\times C)\cup(C\times B)\cup\{(2,2)\},\qquad E=A\times A .
+\]
+Let $T_\star$ have layers $L,E$ in that order (Figure~\ref{fig:layers}).
+
+\begin{theorem}[Classification and sharp support bound]\label{thm:main}
+For every finite $T$ with $\rho_X=\rho_Z=3$ and both outer minimum
+factorizations unique, the following hold.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item The outer minima are incompatible if and only if there are independent
+bijections from the two outer alphabets of $\bar T$ onto $[4]$ taking the two
+endpoint families to $\FF$ and some layer to $L$ under those same labelings.
+\item Incompatibility implies $\abs T\ge13$. The minima are incompatible
+and $\abs T=13$ if and only if $T^\circ$ is isomorphic to $T_\star$ by
+separate bijections of the three active alphabets.
+\end{enumerate}
+\end{theorem}
+Here the endpoint family of an unfolding consists of the column supports
+of its first factor, considered as an unordered family. The condition on
+$\bar T$ is well defined by Lemma~\ref{lem:compress}. No permutation
+interchanging entire modes is used in the isomorphism statement.

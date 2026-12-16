@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+/build/
+/results/
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.bbl
+/paper/*.blg
+/paper/*.synctex.gz
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.toc

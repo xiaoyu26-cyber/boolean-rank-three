@@ -1,0 +1,87 @@
+\section{The six endpoint families}\label{sec:types}
+Work on $\bar T$ and assume incompatibility. Each nonempty type occurs
+at most once at either endpoint. The types encode the entire family, up to
+permuting the generators and relabeling the points.
+
+\begin{lemma}\label{lem:private}
+At each endpoint the three generators form an antichain. At least one
+and at most two of them have private points.
+\end{lemma}
+\begin{proof}
+If $F_i\subsetneq F_j$, replace $F_j$ by $F_j\setminus F_i$.
+Every old union is still available by including $F_i$ whenever $F_j$ was used.
+A duplicate lowers the rank. Otherwise this gives a different triple, contrary
+to uniqueness.
+
+Suppose no private point exists. Incomparability forces all three double
+types. For instance $F_1\setminus F_2$ can contain only a point of type
+$\{1,3\}$. Write $P_{ij}$ for the points of type exactly $\{i,j\}$ and
+$D$ for those of type $[3]$. The three sets $P_{ij}\cup D$ generate every
+old generator, since $F_i$ is the union of the two new sets involving $i$.
+Each new set contains one double type and each old set contains two.
+This contradicts uniqueness.
+
+Finally suppose all three private points exist on the left. In any layer write
+$I_z$ for the selection of column $z$ and $D_i=\{z:i\in I_z\}$. Then
+$M=\bigcup_i F_i\times D_i$. Each $D_i$ is an actual row support at a
+private point, hence a union of right generators. This covers every layer.
+The argument with the sides interchanged gives the same contradiction.
+\end{proof}
+
+Use letters $A,B,C$ as local names for the generators and their indices. In a type list,
+$AB$ means membership in precisely $A$ and $B$. If only $A$ has no private
+point (class I), the differences $A\setminus C$ and $A\setminus B$ force
+$AB,AC$. The only optional types are $BC,ABC$. If only $A$ has a private
+point (class II), applying the same reasoning to $B,C$ forces all double
+types. Only $ABC$ remains optional.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+Family & Class & Required types & Additional types present\\\midrule
+$P_1$ & I  & $AB,AC,B,C$ & none\\
+$P_3$ & I  & $AB,AC,B,C$ & $BC$\\
+$P_4$ & I  & $AB,AC,B,C$ & $ABC$\\
+$P_6$ & I  & $AB,AC,B,C$ & $BC,ABC$\\
+$P_2$ & II & $AB,AC,BC,A$ & none\\
+$P_5$ & II & $AB,AC,BC,A$ & $ABC$\\\bottomrule
+\end{tabular}
+\end{center}
+Each pattern is an antichain. In class I the two double types separate
+$A$ from $B,C$, which have private points. In class II all double types occur. Their numbers of singleton,
+double and triple types distinguish them. The indices agree with the
+certificate. In $P_1$ the point order $AB,AC,B,C$ gives exactly $\FF$.
+
+\begin{corollary}[Endpoint screening]\label{cor:screen}
+Among the nineteen families remaining after the redundancy tests of
+Appendix~\ref{sec:cert}, exactly the six displayed patterns
+admit no different triple generating all their allowed profiles.
+\end{corollary}
+\begin{proof}
+The tests leave three distinct nonempty generators, none the union
+of the other two, and exclude the case of three private points at the
+outset. For a containment the difference replacement in
+Lemma~\ref{lem:private} generates \emph{all} old unions. The difference
+is nonempty and cannot equal the third generator, since then the larger
+set would be the union of the other two. In an antichain with no private
+points the three double-type sets augmented by the common intersection
+give the other replacement in that lemma. These two arguments dispose of
+every pattern outside the table.
+
+Conversely, each listed pattern is an antichain with a private point.
+Each of its three generators is itself an allowed profile, since no
+other generator is contained in it. Lemma~\ref{lem:force} forces the
+triple from these three profiles alone. This last argument concerns the
+full list of allowed profiles. A particular tensor need not exhibit all
+of them.
+\end{proof}
+
+\heading{Allowed selections}
+Empty and singleton selections are allowed by the antichain condition.
+A pair is allowed exactly when the omitted generator has a private point.
+Indeed, a second pair with the same union would give the full union, and a
+singleton cannot replace the pair. The full selection is never allowed here.
+The allowed pairs are $AB,AC$ in class I and $BC$ in class II.
+Thus $\Q_{\st}$ is downward closed, and membership is equivalent to
+containing no forbidden pair.

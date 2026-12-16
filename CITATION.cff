@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript by Hualei Li and specify the version of the certificate used."
+title: "Incompatible rank-three Boolean factorizations of tensor unfoldings"
+type: software
+version: "1.0.0"
+authors:
+  - given-names: Hualei
+    family-names: Li
+preferred-citation:
+  type: unpublished
+  title: "Incompatible rank-three Boolean factorizations of tensor unfoldings"
+  authors:
+    - given-names: Hualei
+      family-names: Li
+  notes: "Unpublished preprint candidate, version 1.0.0."

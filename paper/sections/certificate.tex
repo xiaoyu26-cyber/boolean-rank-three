@@ -1,0 +1,192 @@
+\section{Independent computational certificate}\label{sec:cert}
+The accompanying program requires
+Python 3.9 or later and only the standard library. From the repository root run
+\begin{quote}\ttfamily\small
+python3 certificate/verify.py
+\end{quote}
+The verifier regenerates the tables in a temporary directory and compares
+them with \file{certificate/expected/}. The generator never reads these files.
+The numeric targets are checks on computed results. The tables and
+\file{results.json} are generated from the searches. From the repository
+root, use \file{python3 certificate/enumerate\_layers.py build/data}
+with a new or empty destination to retain the output.
+
+A second implementation independently constructs the type orbits by
+permuting three bits. For each candidate triple it forms all eight unions
+explicitly and checks whether they include the required profiles.
+It then forms Cartesian products of allowed rows and tests
+the union of legal rectangles. For the example and the nine equality candidates
+it enumerates subsets of the ones. Such a nonempty subset is a rectangle
+exactly when its size equals the product of its two projection sizes.
+
+\subsection{Endpoint enumeration}
+A Boolean matrix product uses OR for addition and AND for multiplication.
+At Boolean rank three a minimum factorization is a cover by three all-one rectangles.
+Uniqueness concerns both sides of every rectangle, modulo simultaneous
+permutation. The computations start after deleting unused symbols and
+identifying equal outer slices. For each endpoint, each point has a nonempty
+type, the set of generators containing it. The three generators cannot all
+have private points in an obstruction, because private rows directly expose
+the sets needed for a cover.
+
+Number the types from 1 to 7 in the order
+$100$, $010$, $110$, $001$, $101$, $011$, $111$. Sort the digits and take the least
+string over all six generator permutations. There are $2^7-1-2^4=111$
+nonempty sets of types missing at least one singleton. On the seven types
+a transposition has five cycles, a three-cycle has three. After excluding
+empty sets and those containing all singletons, the fixed set counts are
+$2^5-1-8=23$ and $2^3-1-4=3$. Burnside's lemma gives
+$(111+3\cdot23+2\cdot3)/6=31$ representatives.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+First applicable test & Canonical strings & Count\\\midrule
+Empty generator & 1, 3, 12, 13, 123 & 5\\
+Equal generators & 7, 16, 17, 37, 167 & 5\\
+One is the union of the others & 35, 357 & 2\\
+Proper containment & 125, 127, 135, 136, 137, 1235, 1237, & 11\\
+ & 1257, 1357, 1367, 12357 & \\
+Antichain without private points & 356, 3567 & 2\\
+Retained ($P_1$ through $P_6$) & 1256, 1356, 12356, 12567, 13567, 123567 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three tests remove redundant generators, leaving
+$31-5-5-2=19$ cases. An empty generator can be dropped, equal ones
+merged, and a union replaced by its two constituents wherever used.
+Among the nineteen, strict containment accounts for eleven, and an
+antichain with no private points for two. Subtracting gives
+$19-11-2=6$. The canonical strings in the table can be checked
+directly. They are pairwise inequivalent under the six permutations
+and their number equals the orbit count above.
+
+\ifdefined\standalonecert
+The article proves this last reduction using set replacements and
+the private-point lemma.
+\else
+Corollary~\ref{cor:screen} proves this last reduction by set arguments.
+\fi
+\par\smallskip
+\noindent\textbf{Separate exhaustive check.}
+The search for alternative triples is independent of the containment
+and private-point arguments. Compute all eight unions and retain the
+profiles having a single representation. For every such profile $P$ and
+every $x\in P$, require some candidate $G$ with $x\in G\subseteq P$.
+This is sufficient as well as necessary, since the union of the eligible
+generators then equals $P$. On at most six points, test all triples of
+distinct nonempty subsets. Thirteen cases have alternatives. The program also validates thirteen historical witnesses after
+computing alternatives. The witness
+columns and the complete list of tested profiles are in \file{endpoints.csv} under \file{certificate/expected/}.
+The six survivors need only be carried forward, without assuming that
+every tensor built from them has unique minimum factorizations.
+
+
+\subsection{Layer enumeration and core images}
+Let $U,V$ be the incidence matrices of the left and right families, with
+points as rows and generators as columns. A layer is admissible when each
+column is a unique union of left generators and each row a unique union
+of right generators. For each unordered pair with repetition, the program
+fills an array one bit at a time. A branch
+is pruned only if a row or column prefix has no allowed completion.
+Every admissible matrix has a surviving path, and a complete path certifies
+all row and column requirements. For each pair the program separately
+evaluates $H\mapsto UHV\tpose$ for all $2^9$ Boolean $3\times3$ cores $H$.
+The layer is coverable exactly when it lies in this image.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Admissible layers & $P_1$ & $P_2$ & $P_3$ & $P_4$ & $P_5$ & $P_6$\\\midrule
+$P_1$ & \textbf{58} & 33 & 50 & 50 & 33 & 50\\
+$P_2$ & & 23 & 33 & 33 & 23 & 33\\
+$P_3$ & & & 50 & 50 & 33 & 50\\
+$P_4$ & & & & 50 & 33 & 50\\
+$P_5$ & & & & & 23 & 33\\
+$P_6$ & & & & & & 50\\
+\bottomrule
+\end{tabular}
+\end{center}
+All $841$ matrices are recorded in \file{layers.csv}. Exactly $837$ have
+one preimage and four have none. For the latter, the table gives the final
+digits of the identifier \file{P1-P1-}, the rows in canonical type order,
+the uncovered entry, and the old row and column indices in new order.
+All coordinates start at one.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clccc@{}}
+\toprule
+ID & Matrix & Hole & Rows & Columns\\\midrule
+040 & \file{0101/1010/0101/1011} & $(4,4)$ & 3412 & 3412\\
+041 & \file{0101/1010/0111/1010} & $(3,3)$ & 4321 & 4321\\
+052 & \file{1010/0101/1010/0111} & $(4,3)$ & 3412 & 4321\\
+053 & \file{1010/0101/1011/0101} & $(3,4)$ & 4321 & 3412\\\bottomrule
+\end{tabular}
+\end{center}
+Each pair of orders gives $L=\file{0101/1110/0101/1010}$ and sends the
+two endpoint families to $\{A,B,C\}$ with $A=\{1,2\}$, $B=\{1,3\}$,
+$C=\{2,4\}$. The check includes the families as well as the matrix.
+
+\clearpage
+\subsection{The equality instance}
+For $(L,E)$ with $E=\file{1100/1100/0000/0000}$, the direct solver
+lists every nonempty all-one rectangle of each unfolding, including
+nonmaximal ones. It branches on a remaining one and tries every rectangle
+covering it. Every optimum must take one such choice. Iterative deepening
+finds the first feasible size, and sorting the chosen rectangles removes
+only permutation duplicates. The ranks in $X,Y,Z$ order are $(3,2,3)$, with
+one minimum cover each. Two full Tucker cores are checked by direct evaluation.
+
+The program tries all $\binom{16}{4}=1820$ second layers of weight four
+with the aligned endpoints fixed by the classification. Nine are locally
+admissible. For a second layer $R\times S$ with $R,S\in\{A,B,C\}$, the
+numbers of minimum covers on the two sides are $n(R),n(S)$, respectively,
+where $n(A)=1$, $n(B)=9$, $n(C)=21$. Only $E$ passes both uniqueness tests.
+This computation checks the finite equality step. The reduction from
+arbitrary sizes and the support bound are proved in the article.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+&\multicolumn{3}{c}{Second factor $S$}\\
+\cmidrule(l){2-4}
+First factor $R$ & $A$ & $B$ & $C$\\
+\midrule
+$A$ & $\mathbf{(1,1)}$ & $(1,9)$ & $(1,21)$\\
+$B$ & $(9,1)$ & $(9,9)$ & $(9,21)$\\
+$C$ & $(21,1)$ & $(21,9)$ & $(21,21)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry gives the numbers of minimum covers of the $X$- and
+$Z$-unfoldings, in that order. The layer $L$ stays fixed. Both counts use
+unordered families of rectangles and retain the external labels.
+
+\subsection{Reading the data}
+The file \file{certificate/results.json} summarizes the calculation.
+The full archive in \file{certificate/expected/} includes the following
+records. Leading zeros in binary strings are significant.
+\begin{description}
+\item[\file{endpoints.csv}] For each orbit the columns and profiles are
+lists of point supports. A dash denotes the empty support. For example,
+in type order $1256$ the columns have supports $13,24,34$.
+Reordering the points by $3412$ gives the generators $B,C,A$ in the
+notation above.
+\item[\file{pairs.csv} and \file{layers.csv}] The first table aggregates
+the second by endpoint pair. Slashes separate rows. For a covered layer
+the nine core bits are in row-major order. A blank core field means
+that no core works.
+\item[\file{obstructions.json}] Each record gives the union test through
+the mask of legal rectangles, the uncovered position and the orders
+aligning the two families and the layer.
+\item[\file{basic.json} and \file{equality.csv}] The former records
+the minimum covers and explicit Tucker witnesses. The latter records
+each weight-four candidate passing the local tests and both cover counts.
+\end{description}
+The verifier runs the second algorithm on the fresh tables before comparing
+the files byte for byte with the archive. To check just the archived bytes,
+run \file{sha256sum -c SHA256SUMS.txt} inside \file{certificate/expected/}.

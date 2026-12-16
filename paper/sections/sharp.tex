@@ -1,0 +1,56 @@
+\section{Sharpness and the equality case}\label{sec:sharp}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:compress} we may test compatibility on $\bar T$. If
+the minima are incompatible, the endpoint families are forced and some layer
+must fail to be coverable. Lemma~\ref{lem:private} and the type table reduce
+the possibilities to the six families on each side. Proposition~\ref{prop:obstruction}
+gives the required labelings. Conversely, the aligned copy of $L$ fails the
+legal-rectangle test of Section~\ref{sec:witness}. No choice of the middle
+width can repair this failure. The labeling is required for one witnessing
+layer. Other layers need not become the same matrix in this labeling.
+
+\heading{A lower bound on the original support}
+A witnessing layer in $\bar T$ has nine ones, so the corresponding original
+layer has at least nine. A tensor with just one nonzero layer $N$ always
+realizes both outer minima. In fact the two ranks are $\boolrank(N)$, and
+a minimum factorization $N=UD$ gives $V=D\tpose$ and identity effective
+core in this layer, with zero effective cores in the remaining layers.
+Incompatibility therefore requires another nonzero layer.
+
+In every nonzero layer of $\bar T$, a nonempty row has at least two ones
+and each column it meets has at least two ones. Thus every further nonzero
+layer contributes at least four ones, also before compression. The count
+uses the actual multiplicity of layers. We conclude that
+\[
+                  \abs T=\sum_{y\in Y}\abs{M_y}\ \ge\ 9+4=13 .
+\]
+
+\heading{Equality}
+Assume incompatibility and $\abs T=13$. Then there are exactly two active middle symbols. Every outer
+symbol of the compressed relation occurs in the witnessing layer $L$.
+Copying even one such row or column would increase its support. No distinct
+active outer symbols were therefore merged, and $T^\circ$ already has
+shape $4\times2\times4$.
+
+The other layer has exactly four ones. There must be two active columns
+of size two, and each active row must meet both. Thus it is $R\times S$.
+The only allowed profiles of size two on either side are $A,B,C$, so
+$R,S\in\{A,B,C\}$. The nonempty column profiles of $L$ are
+$B,C,A\cup B$. If $R\ne A$, the distinct family
+$\{B,C,A\cup B\}$ generates all column profiles of both layers. This gives
+a second width-three factorization of the left unfolding. Uniqueness forces
+$R=A$, and the row argument forces $S=A$. Hence the second layer is $E$.
+
+Section~\ref{sec:witness} proves attainment. Conversely, independently
+relabeling symbols and inserting unused symbols preserves the support
+count, both outer ranks and incompatibility. It also preserves complete
+uniqueness. In a minimum factorization a zero row or column must have
+all-zero coefficients because no rectangle has an empty side.
+\end{proof}
+
+\begin{remark}[Why the normalization matters]
+Appending an all-zero middle layer changes the shape to $4\times3\times4$
+without changing the support or the obstruction. Equality across shapes
+therefore requires the deletion of unused symbols. For any fixed shape admitting equality,
+the padded extremizers form one orbit under modewise relabeling.
+\end{remark}

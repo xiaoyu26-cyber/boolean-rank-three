@@ -1,0 +1,69 @@
+\section{The extremal tensor}\label{sec:witness}
+Use the two matrices below as the layers at $y=0,1$, so the order of
+the modes is $X,Y,Z$. Rows index $X$ and columns index $Z$.
+
+\begin{figure}[!ht]
+\centering
+\[
+ L=\begin{pmatrix}
+ 0&1&0&1\\1&\mathbf{1}&1&0\\0&1&0&1\\1&0&1&0
+ \end{pmatrix}
+ \qquad
+ E=\begin{pmatrix}
+ 1&1&0&0\\1&1&0&0\\0&0&0&0\\0&0&0&0
+ \end{pmatrix}.
+\]
+\caption{The only legal generator rectangles in $L$ are $B\times C$
+and $C\times B$. The bold entry $(2,2)$ remains uncovered.
+The second layer $E=A\times A$ forces the missing profile $A$ at both ends.}
+\label{fig:layers}
+\end{figure}
+
+We use a small observation about set generators. A \emph{profile} of a column
+is its support. Generating a profile means expressing it as a union of a
+subfamily, including the empty union. A private point of one set belongs to
+no other set in the family.
+
+\begin{lemma}\label{lem:force}
+Suppose three pairwise incomparable nonempty sets occur as profiles, and
+one of the three has a private point. Every family of at most three sets
+generating the profiles consists of precisely these three sets.
+\end{lemma}
+\begin{proof}
+Call the set with a private point the first set. Reserve a generator used
+for it that contains this point. Neither of the other two sets can use it. Two generators can
+produce two incomparable nonempty unions only by taking the generators
+themselves, since their union contains both. Thus both remaining generators
+are forced. Neither is contained in the first set, so the reserved generator
+alone must equal that set.
+\end{proof}
+
+The column profiles of $L$ followed by those of $E$ are
+\[
+ (C,\ A\cup B,\ C,\ B\mid A,\ A,\ \varnothing,\ \varnothing).
+\]
+Symmetry gives the same list on the other side. The point $3$ is private to
+$B$. Lemma~\ref{lem:force} forces $\FF$, and each displayed union has only one
+representation. In particular $A\cup B$ excludes $C$ and needs both $A$ and
+$B$. The middle unfolding has two distinct nonzero rows, hence rank two.
+
+The common column sets of rows indexed by $A,B,C$ in $L$ are $\{2\},C,B$,
+respectively. This proves the assertion about legal rectangles in the figure,
+so \eqref{eq:joint} fails for both outer widths three, regardless of $r$.
+For $(3,2,4)$ take $U=[\col A\ \col B\ \col C]$ with indicator columns,
+$W=I_2$, $V=I_4$, and
+\[
+ H_0=\begin{pmatrix}0&1&0&0\\0&1&0&1\\1&0&1&0\end{pmatrix},
+ \qquad H_1=\begin{pmatrix}1&1&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+Transposition gives $(4,2,3)$.
+
+\heading{Minimal and least triples}
+For a nonzero tensor, each unfolding rank can be attained individually
+by factoring that unfolding and using identity matrices on the other
+two modes. Hence a least feasible triple under coordinatewise order, if
+it exists, must be $(\rho_X,\rho_Y,\rho_Z)$. Incompatibility rules it out.
+A minimal triple merely has no distinct feasible triple below it.
+In the coordinatewise order every feasible
+triple for $T_\star$ dominates one of these two. They are exactly the minimal elements,
+and there is no least element.
